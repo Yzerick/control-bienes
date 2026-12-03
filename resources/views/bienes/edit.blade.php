@@ -8,75 +8,88 @@
 @endsection
 
 @section('contenido')
-    @if ($errors->any())
-        <div class="bg-red-500 text-white px-4 py-2 rounded mb-4">
-            @foreach ($errors->all() as $error)
-                <p>• {{ $error }}</p>
-            @endforeach
-        </div>
-    @endif
-
-    <form action="{{ route('bienes.update', $bien->id) }}" method="post" class="grid grid-cols-2 gap-4 bg-white p-6 rounded shadow">
+    <form action="{{ route('bienes.update', $bien->id) }}" method="post" class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-white p-6 rounded shadow">
         @csrf
         @method('PUT')
 
         <div class="flex flex-col">
             <label class="font-semibold text-gray-700 mb-1">Código Patrimonial *</label>
-            <input type="text" name="codigo" value="{{ old('codigo', $bien->codigo) }}" required
-                class="border border-gray-300 rounded px-2 py-1 focus:outline-none focus:border-cyan-600"/>
+            <input type="text" name="codigo" value="{{ old('codigo', $bien->codigo) }}"
+                class="border rounded px-2 py-1 focus:outline-none @error('codigo') border-red-500 @else border-gray-300 focus:border-cyan-600 @enderror"/>
+            @error('codigo')
+                <p class="text-red-600 text-xs mt-1">{{ $message }}</p>
+            @enderror
         </div>
 
         <div class="flex flex-col">
             <label class="font-semibold text-gray-700 mb-1">Nombre del Bien *</label>
-            <input type="text" name="nombre" value="{{ old('nombre', $bien->nombre) }}" required
-                class="border border-gray-300 rounded px-2 py-1 focus:outline-none focus:border-cyan-600"/>
+            <input type="text" name="nombre" value="{{ old('nombre', $bien->nombre) }}"
+                class="border rounded px-2 py-1 focus:outline-none @error('nombre') border-red-500 @else border-gray-300 focus:border-cyan-600 @enderror"/>
+            @error('nombre')
+                <p class="text-red-600 text-xs mt-1">{{ $message }}</p>
+            @enderror
         </div>
 
         <div class="flex flex-col">
-            <label class="font-semibold text-gray-700 mb-1">Marca</label>
-            <input type="text" name="marca" value="{{ old('marca', $bien->marca) }}"
-                class="border border-gray-300 rounded px-2 py-1 focus:outline-none focus:border-cyan-600"/>
+            <label class="font-semibold text-gray-700 mb-1">Marca *</label>
+            <select name="marca_id" class="border rounded px-2 py-1.5 bg-white focus:outline-none @error('marca_id') border-red-500 @else border-gray-300 focus:border-cyan-600 @enderror">
+                @foreach ($marcas as $marca)
+                    <option value="{{ $marca->id }}" {{ old('marca_id', $bien->marca_id) == $marca->id ? 'selected' : '' }}>
+                        {{ $marca->nombre }}
+                    </option>
+                @endforeach
+            </select>
+            @error('marca_id')
+                <p class="text-red-600 text-xs mt-1">{{ $message }}</p>
+            @enderror
         </div>
 
         <div class="flex flex-col">
             <label class="font-semibold text-gray-700 mb-1">Modelo</label>
             <input type="text" name="modelo" value="{{ old('modelo', $bien->modelo) }}"
-                class="border border-gray-300 rounded px-2 py-1 focus:outline-none focus:border-cyan-600"/>
+                class="border rounded px-2 py-1 focus:outline-none @error('modelo') border-red-500 @else border-gray-300 focus:border-cyan-600 @enderror"/>
+            @error('modelo')
+                <p class="text-red-600 text-xs mt-1">{{ $message }}</p>
+            @enderror
         </div>
 
         <div class="flex flex-col">
             <label class="font-semibold text-gray-700 mb-1">Categoría *</label>
-            <select name="categoria_id" required class="border border-gray-300 rounded px-2 py-1.5 bg-white focus:outline-none focus:border-cyan-600">
+            <select name="categoria_id" class="border rounded px-2 py-1.5 bg-white focus:outline-none @error('categoria_id') border-red-500 @else border-gray-300 focus:border-cyan-600 @enderror">
                 @foreach ($categorias as $categoria)
                     <option value="{{ $categoria->id }}" {{ old('categoria_id', $bien->categoria_id) == $categoria->id ? 'selected' : '' }}>
                         {{ $categoria->nombre }}
                     </option>
                 @endforeach
             </select>
+            @error('categoria_id')
+                <p class="text-red-600 text-xs mt-1">{{ $message }}</p>
+            @enderror
         </div>
 
         <div class="flex flex-col">
-            <label class="font-semibold text-gray-700 mb-1">Ubicación *</label>
-            <select name="ubicacion_id" required class="border border-gray-300 rounded px-2 py-1.5 bg-white focus:outline-none focus:border-cyan-600">
-                @foreach ($ubicaciones as $ubicacion)
-                    <option value="{{ $ubicacion->id }}" {{ old('ubicacion_id', $bien->ubicacion_id) == $ubicacion->id ? 'selected' : '' }}>
-                        {{ $ubicacion->nombre }}
-                    </option>
-                @endforeach
+            <label class="font-semibold text-gray-700 mb-1">Estado *</label>
+            <select name="estado" class="border rounded px-2 py-1.5 bg-white focus:outline-none @error('estado') border-red-500 @else border-gray-300 focus:border-cyan-600 @enderror">
+                <option value="Disponible" {{ old('estado', $bien->estado) == 'Disponible' ? 'selected' : '' }}>Disponible</option>
+                <option value="Regular" {{ old('estado', $bien->estado) == 'Regular' ? 'selected' : '' }}>Regular</option>
+                <option value="Mantenimiento" {{ old('estado', $bien->estado) == 'Mantenimiento' ? 'selected' : '' }}>Mantenimiento</option>
+                <option value="Inoperativo" {{ old('estado', $bien->estado) == 'Inoperativo' ? 'selected' : '' }}>Inoperativo</option>
             </select>
+            @error('estado')
+                <p class="text-red-600 text-xs mt-1">{{ $message }}</p>
+            @enderror
         </div>
 
-        <div class="flex flex-col col-span-2">
-            <label class="font-semibold text-gray-700 mb-1">Estado *</label>
-            <select name="estado" required class="border border-gray-300 rounded px-2 py-1.5 bg-white focus:outline-none focus:border-cyan-600">
-                <option value="Bueno" {{ old('estado', $bien->estado) == 'Bueno' ? 'selected' : '' }}>Bueno</option>
-                <option value="Regular" {{ old('estado', $bien->estado) == 'Regular' ? 'selected' : '' }}>Regular</option>
-                <option value="Malo" {{ old('estado', $bien->estado) == 'Malo' ? 'selected' : '' }}>Malo</option>
-                <option value="Baja" {{ old('estado', $bien->estado) == 'Baja' ? 'selected' : '' }}>Baja</option>
-            </select>
+        <div class="flex flex-col col-span-1 md:col-span-2">
+            <label class="font-semibold text-gray-700 mb-1">Descripción</label>
+            <input type="text" name="descripcion" value="{{ old('descripcion', $bien->descripcion) }}"
+                class="border rounded px-2 py-1 focus:outline-none @error('descripcion') border-red-500 @else border-gray-300 focus:border-cyan-600 @enderror"/>
+            @error('descripcion')
+                <p class="text-red-600 text-xs mt-1">{{ $message }}</p>
+            @enderror
         </div>
         
-        <div class="col-span-2 mt-2">
+        <div class="col-span-1 md:col-span-2 mt-2">
             <button type="submit" class="bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-500">
                 Guardar
             </button>

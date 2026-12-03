@@ -6,6 +6,7 @@ use App\Http\Controllers\BienController;
 use App\Http\Controllers\CategoriaController;
 use App\Http\Controllers\UbicacionController;
 use App\Http\Controllers\AsignacionController;
+use App\Http\Controllers\MarcaController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -18,4 +19,5 @@ Route::middleware(['auth'])->group(function () {
     Route::resource('categorias', CategoriaController::class);
     Route::resource('ubicaciones', UbicacionController::class);
     Route::resource('asignaciones', AsignacionController::class);
+    Route::resource('marcas', MarcaController::class);
 });

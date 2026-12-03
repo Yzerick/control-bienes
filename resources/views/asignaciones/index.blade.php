@@ -21,13 +21,12 @@
 </div>
 @endif
 
-<div class="w-full overflow-auto">
+<div class="w-full overflow-x-auto">
     <table class="min-w-full shadow-2xs bg-white rounded overflow-hidden">
         <thead class="bg-gray-200 border border-gray-300 text-gray-700">
             <tr>
-                <th class="py-2 text-left px-3">Código Bien</th>
-                <th class="py-2 text-left px-3">Bien Asignado</th>
                 <th class="py-2 text-left px-3">Usuario Responsable</th>
+                <th class="py-2 text-left px-3">Bienes Asignados</th>
                 <th class="py-2 text-left px-3">Fecha Entrega</th>
                 <th class="py-2 text-left px-3">Observación</th>
                 <th class="py-2 text-left px-3">Acciones</th>
@@ -36,14 +35,15 @@
         <tbody>
             @forelse ($asignaciones as $asignacion)
             <tr class="hover:bg-gray-50">
-                <td class="px-3 py-2 border-b border-gray-300 border-l font-mono font-semibold text-cyan-700">
-                    {{ $asignacion->bien->codigo ?? '-' }}
-                </td>
-                <td class="px-3 py-2 border-b border-gray-300 font-medium">
-                    {{ $asignacion->bien->nombre ?? 'Bien eliminado' }}
+                <td class="px-3 py-2 border-b border-gray-300 border-l font-medium">
+                    {{ $asignacion->usuario ? $asignacion->usuario->nombre . ' ' . $asignacion->usuario->apellido : 'Usuario eliminado' }}
                 </td>
                 <td class="px-3 py-2 border-b border-gray-300">
-                    {{ $asignacion->usuario ? $asignacion->usuario->nombre . ' ' . $asignacion->usuario->apellido : 'Usuario eliminado' }}
+                    @foreach ($asignacion->bienes as $bien)
+                        <div class="text-sm">
+                            <span class="font-mono font-semibold text-cyan-700">{{ $bien->codigo }}</span> - {{ $bien->nombre }}
+                        </div>
+                    @endforeach
                 </td>
                 <td class="px-3 py-2 border-b border-gray-300">{{ $asignacion->fecha_entrega }}</td>
                 <td class="px-3 py-2 border-b border-gray-300">{{ $asignacion->observacion ?? 'Sin observaciones' }}</td>
@@ -62,7 +62,7 @@
                             <div class="bg-white p-5 rounded shadow-lg max-w-sm w-full">
                                 <h1 class="bg-red-500 text-white font-bold p-2 rounded">Confirmar Eliminación</h1>
                                 <p class="px-2 mt-4 mb-4 text-gray-700">
-                                    ¿Estás seguro de que deseas eliminar esta asignación del bien "{{ $asignacion->bien->nombre ?? '' }}"?
+                                    ¿Estás seguro de que deseas eliminar esta asignación de "{{ $asignacion->usuario->nombre ?? 'este usuario' }}"?
                                 </p>
                                 <div class="bg-gray-100 p-2 rounded flex justify-end space-x-2">
                                     <button type="button" class="px-4 py-1 bg-gray-400 hover:bg-gray-500 text-white rounded" 
@@ -84,7 +84,7 @@
             </tr>
             @empty
             <tr>
-                <td colspan="6" class="py-6 text-center text-gray-500 border border-gray-300">
+                <td colspan="5" class="py-6 text-center text-gray-500 border border-gray-300">
                     No hay asignaciones registradas todavía. Haz clic en "Nueva Asignación" para crear la primera.
                 </td>
             </tr>

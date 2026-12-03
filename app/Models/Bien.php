@@ -6,16 +6,28 @@ use Illuminate\Database\Eloquent\Model;
 
 class Bien extends Model
 {
-    protected $fillable = ['codigo', 'descripcion', 'estado', 'categoria_id', 'ubicacion_id'];
+    protected $fillable = [
+        'codigo',
+        'nombre',
+        'marca_id',
+        'modelo',
+        'estado',
+        'descripcion',
+        'categoria_id',
+    ];
 
     public function categoria()
     {
-        return $this->belongsTo(categoria::class);
+        return $this->belongsTo(Categoria::class);
     }
-    public function ubicacion()
+
+    public function marca()
     {
-        return $this->belongsTo(ubicacion::class);
+        return $this->belongsTo(Marca::class);
     }
 
+    public function asignaciones()
+    {
+        return $this->belongsToMany(Asignacion::class, 'asignacion_bien')->withTimestamps();
     }
-
+}

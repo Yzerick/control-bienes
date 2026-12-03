@@ -15,15 +15,13 @@ return new class extends Migration
             $table->id();
             $table->string('codigo')->unique();
             $table->string('nombre');
-            $table->string('marca')->nullable();
+            $table->foreignId('marca_id')->constrained('marcas')->onDelete('cascade');
             $table->string('modelo')->nullable();
             $table->string('estado')->default('Bueno');
+            $table->text('descripcion')->nullable();
             $table->foreignId('categoria_id')->constrained('categorias')->onDelete('cascade');
-            $table->foreignId('ubicacion_id')->constrained('ubicacions')->onDelete('cascade');
             $table->timestamps();
         });
-
-
     }
 
     /**

@@ -11,16 +11,20 @@ return new class extends Migration
      */
     public function up(): void
     {
-      Schema::create('asignacions', function (Blueprint $table) {
-    $table->id();
-    $table->foreignId('bien_id')->constrained('biens')->onDelete('cascade');
-    $table->foreignId('usuario_id')->constrained('usuarios')->onDelete('cascade');
-    $table->date('fecha_entrega');
-    $table->text('observacion')->nullable();
-    $table->timestamps();
-});
+        Schema::create('asignacions', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('usuario_id')->constrained('usuarios')->onDelete('cascade');
+            $table->date('fecha_entrega');
+            $table->text('observacion')->nullable();
+            $table->timestamps();
+        });
 
-
+        Schema::create('asignacion_bien', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('asignacion_id')->constrained('asignacions')->onDelete('cascade');
+            $table->foreignId('bien_id')->constrained('biens')->onDelete('cascade');
+            $table->timestamps();
+        });
     }
 
     /**
@@ -28,6 +32,7 @@ return new class extends Migration
      */
     public function down(): void
     {
+        Schema::dropIfExists('asignacion_bien');
         Schema::dropIfExists('asignacions');
     }
 };

@@ -11,7 +11,7 @@ class AsignacionController extends Controller
 {
     public function index()
     {
-        $asignaciones = Asignacion::with(['bien', 'usuario'])->get();
+        $asignaciones = Asignacion::with(['bienes', 'usuario'])->get();
         return view('asignaciones.index', compact('asignaciones'));
     }
 
@@ -25,14 +25,20 @@ class AsignacionController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'bien_id' => 'required|exists:biens,id',
-            'usuario_id' => 'required|exists:usuarios,id',
+            'usuario_id'    => 'required|exists:usuarios,id',
             'fecha_entrega' => 'required|date',
-            'observacion' => 'nullable|string',
+            'observacion'   => 'nullable|string',
+            'bienes'        => 'required|array|min:1',
         ]);
 
         try {
-            Asignacion::create($request->all());
+            $asignacion = Asignacion::create([
+                'usuario_id'    => $request->usuario_id,
+                'fecha_entrega' => $request->fecha_entrega,
+                'observacion'   => $request->observacion,
+            ]);
+
+            $asignacion->bienes()->attach($request->bienes);
 
             return redirect()->route('asignaciones.index')
                 ->with('correcto', 'Asignación registrada correctamente.');
@@ -53,15 +59,22 @@ class AsignacionController extends Controller
     public function update(Request $request, $id)
     {
         $request->validate([
-            'bien_id' => 'required|exists:biens,id',
-            'usuario_id' => 'required|exists:usuarios,id',
+            'usuario_id'    => 'required|exists:usuarios,id',
             'fecha_entrega' => 'required|date',
-            'observacion' => 'nullable|string',
+            'observacion'   => 'nullable|string',
+            'bienes'        => 'required|array|min:1',
         ]);
 
         try {
             $asignacion = Asignacion::findOrFail($id);
-            $asignacion->update($request->all());
+            $asignacion->update([
+                'usuario_id'    => $request->usuario_id,
+                'fecha_entrega' => $request->fecha_entrega,
+                'observacion'   => $request->observacion,
+            ]);
+
+            $asignacion->bienes()->detach();
+            $asignacion->bienes()->attach($request->bienes);
 
             return redirect()->route('asignaciones.index')
                 ->with('correcto', 'Asignación actualizada correctamente.');

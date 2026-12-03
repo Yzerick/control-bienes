@@ -21,7 +21,7 @@
 </div>
 @endif
 
-<div class="w-full overflow-auto">
+<div class="w-full overflow-x-auto">
     <table class="min-w-full shadow-2xs bg-white rounded overflow-hidden">
         <thead class="bg-gray-200 border border-gray-300 text-gray-700">
             <tr>
@@ -29,6 +29,7 @@
                 <th class="py-2 text-left px-3">Nombre</th>
                 <th class="py-2 text-left px-3">Apellido</th>
                 <th class="py-2 text-left px-3">Rol</th>
+                <th class="py-2 text-left px-3">Ubicación</th>
                 <th class="py-2 text-left px-3">Acciones</th>
             </tr>
         </thead>
@@ -39,6 +40,7 @@
                 <td class="px-3 py-2 border-b border-gray-300">{{ $usuario->nombre }}</td>
                 <td class="px-3 py-2 border-b border-gray-300">{{ $usuario->apellido }}</td>
                 <td class="px-3 py-2 border-b border-gray-300">{{ $usuario->rol }}</td>
+                <td class="px-3 py-2 border-b border-gray-300">{{ $usuario->ubicacion->nombre ?? 'Sin ubicación' }}</td>
                 <td class="px-3 py-2 border-b border-gray-300 border-r flex space-x-1">
                     <a href="{{ route('usuarios.edit', $usuario->id) }}" class="px-4 py-1 bg-green-600 hover:bg-green-700 text-white rounded">
                         Editar
@@ -50,23 +52,25 @@
 
                     <!-- CONFIRMAR ELIMINAR -->
                     <div class="fixed inset-0 bg-black/30 z-50 hidden" id="modal-delete-{{ $usuario->id }}">
-                        <div class="bg-white p-5 rounded shadow-lg max-w-sm w-full">
-                            <h1 class="bg-red-500 text-white font-bold p-2 rounded">Confirmar Eliminación</h1>
-                            <p class="px-2 mt-4 mb-4 text-gray-700">
-                                ¿Estás seguro de que deseas eliminar al usuario "{{ $usuario->nombre }} {{ $usuario->apellido }}"?
-                            </p>
-                            <div class="bg-gray-100 p-2 rounded flex justify-end space-x-2">
-                                <button type="button" class="px-4 py-1 bg-gray-400 hover:bg-gray-500 text-white rounded" 
-                                    onclick="document.getElementById('modal-delete-{{ $usuario->id }}').classList.add('hidden')">
-                                    Cancelar
-                                </button>
-                                <form action="{{ route('usuarios.destroy', $usuario->id) }}" method="post">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="px-4 py-1 bg-red-600 hover:bg-red-700 text-white rounded">
-                                        Eliminar
+                        <div class="flex min-h-screen items-center justify-center p-4">
+                            <div class="bg-white p-5 rounded shadow-lg max-w-sm w-full">
+                                <h1 class="bg-red-500 text-white font-bold p-2 rounded">Confirmar Eliminación</h1>
+                                <p class="px-2 mt-4 mb-4 text-gray-700">
+                                    ¿Estás seguro de que deseas eliminar al usuario "{{ $usuario->nombre }} {{ $usuario->apellido }}"?
+                                </p>
+                                <div class="bg-gray-100 p-2 rounded flex justify-end space-x-2">
+                                    <button type="button" class="px-4 py-1 bg-gray-400 hover:bg-gray-500 text-white rounded" 
+                                        onclick="document.getElementById('modal-delete-{{ $usuario->id }}').classList.add('hidden')">
+                                        Cancelar
                                     </button>
-                                </form>
+                                    <form action="{{ route('usuarios.destroy', $usuario->id) }}" method="post">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="px-4 py-1 bg-red-600 hover:bg-red-700 text-white rounded">
+                                            Eliminar
+                                        </button>
+                                    </form>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -74,7 +78,7 @@
             </tr>
             @empty
             <tr>
-                <td colspan="5" class="py-6 text-center text-gray-500 border border-gray-300">
+                <td colspan="6" class="py-6 text-center text-gray-500 border border-gray-300">
                     No hay usuarios registrados todavía. Haz clic en "Crear Usuarios" para agregar el primero.
                 </td>
             </tr>

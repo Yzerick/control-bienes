@@ -21,7 +21,7 @@
 </div>
 @endif
 
-<div class="w-full overflow-auto">
+<div class="w-full overflow-x-auto">
     <table class="min-w-full shadow-2xs bg-white rounded overflow-hidden">
         <thead class="bg-gray-200 border border-gray-300 text-gray-700">
             <tr>
@@ -29,7 +29,6 @@
                 <th class="py-2 text-left px-3">Nombre</th>
                 <th class="py-2 text-left px-3">Marca / Modelo</th>
                 <th class="py-2 text-left px-3">Categoría</th>
-                <th class="py-2 text-left px-3">Ubicación</th>
                 <th class="py-2 text-left px-3">Estado</th>
                 <th class="py-2 text-left px-3">Acciones</th>
             </tr>
@@ -39,12 +38,11 @@
             <tr class="hover:bg-gray-50">
                 <td class="px-3 py-2 border-b border-gray-300 border-l font-mono font-semibold text-cyan-700">{{ $bien->codigo }}</td>
                 <td class="px-3 py-2 border-b border-gray-300 font-medium">{{ $bien->nombre }}</td>
-                <td class="px-3 py-2 border-b border-gray-300">{{ $bien->marca ?? '-' }} {{ $bien->modelo ? '/ ' . $bien->modelo : '' }}</td>
+                <td class="px-3 py-2 border-b border-gray-300">{{ $bien->marca->nombre ?? '-' }} {{ $bien->modelo ? '/ ' . $bien->modelo : '' }}</td>
                 <td class="px-3 py-2 border-b border-gray-300">{{ $bien->categoria->nombre ?? 'Sin categoría' }}</td>
-                <td class="px-3 py-2 border-b border-gray-300">{{ $bien->ubicacion->nombre ?? 'Sin ubicación' }}</td>
                 <td class="px-3 py-2 border-b border-gray-300">
-                    @if($bien->estado == 'Bueno')
-                        <span class="bg-green-100 text-green-700 px-2 py-0.5 rounded text-xs font-semibold">Bueno</span>
+                    @if($bien->estado == 'Disponible' || $bien->estado == 'Bueno')
+                        <span class="bg-green-100 text-green-700 px-2 py-0.5 rounded text-xs font-semibold">{{ $bien->estado }}</span>
                     @elseif($bien->estado == 'Regular')
                         <span class="bg-yellow-100 text-yellow-700 px-2 py-0.5 rounded text-xs font-semibold">Regular</span>
                     @else
@@ -88,7 +86,7 @@
             </tr>
             @empty
             <tr>
-                <td colspan="7" class="py-6 text-center text-gray-500 border border-gray-300">
+                <td colspan="6" class="py-6 text-center text-gray-500 border border-gray-300">
                     No hay bienes registrados todavía. Haz clic en "Crear Bien" para agregar el primero.
                 </td>
             </tr>

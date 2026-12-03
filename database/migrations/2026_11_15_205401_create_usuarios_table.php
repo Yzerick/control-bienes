@@ -9,17 +9,17 @@ return new class extends Migration
     /**
      * Run the migrations.
      */
-    public function up(): void
-    {
-       Schema::create('usuarios', function (Blueprint $table) {
-    $table->id();
-    $table->string('dni', 8)->unique();
-    $table->string('nombre');
-    $table->string('apellido');
-    $table->string('rol');
-    $table->timestamps();
-});
-
+  public function up(): void
+{
+    Schema::create('usuarios', function (Blueprint $table) {
+        $table->id();
+        $table->string('dni', 8)->unique();
+        $table->string('nombre');
+        $table->string('apellido');
+        $table->enum('rol', ['Docente', 'Estudiante', 'Auxiliar', 'Administrativo']);
+        $table->foreignId('ubicacion_id')->constrained('ubicacions');
+        $table->timestamps();
+    });
 
     }
 
