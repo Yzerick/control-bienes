@@ -1,7 +1,7 @@
 @extends('layouts.base')
 @section('subtitulo', 'Marcas')
 @section('boton-crear')
-    <a href="{{ route('marcas.create') }}" class="inline-flex items-center gap-2 whitespace-nowrap shrink-0 bg-cyan-600 text-white px-4 py-2 rounded hover:bg-cyan-500">
+    <a href="{{ route('marcas.create') }}" class="inline-flex items-center gap-2 whitespace-nowrap shrink-0 bg-cyan-700 text-white px-4 py-2 rounded hover:bg-cyan-500">
         <span>Crear Marca</span>
     </a>
 @endsection
