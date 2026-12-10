@@ -8,12 +8,11 @@ use App\Http\Controllers\UbicacionController;
 use App\Http\Controllers\AsignacionController;
 use App\Http\Controllers\MarcaController;
 
-Route::get('/', function () {
-    return view('welcome');
-})->name('welcome');
+//rutas protegidas
 
-// Rutas protegidas: obligan a iniciar sesión primero
 Route::middleware(['auth'])->group(function () {
+    Route::get('/', function () {
+    return view('welcome'); })->name('welcome');
     Route::resource('usuarios', UsuarioController::class);
     Route::resource('bienes', BienController::class);
     Route::resource('categorias', CategoriaController::class);
